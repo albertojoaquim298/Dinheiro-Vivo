@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DollarGain - Ganhe Diariamente</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            background-color: #2e7d32;
+            color: white;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .wallet-card {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: -30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .balance {
+            font-size: 2.5rem;
+            color: #1b5e20;
+            font-weight: bold;
+        }
+
+        .task-container {
+            width: 90%;
+            max-width: 400px;
+            margin-top: 20px;
+        }
+
+        .task-card {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid #2e7d32;
+        }
+
+        button {
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .footer-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>DollarGain</h1>
+        <p>Transforme seu tempo em dólares</p>
+    </div>
+
+    <div class="wallet-card">
+        <p>Seu Saldo Atual</p>
+        <div class="balance" id="balance">$ 0.00</div>
+        <button onclick="withdraw()" style="background-color: #1565c0; margin-top: 10px;">Sacar via PayPal</button>
+    </div>
+
+    <div class="task-container">
+        <h3>Tarefas Disponíveis</h3>
+        
+        <div class="task-card">
+            <div>
+                <strong>Assistir Vídeo Curto</strong><br>
+                <small>Ganhe $ 0.05</small>
+            </div>
+            <button onclick="completeTask(0.05, 'Anúncio carregando...')">Assistir</button>
+        </div>
+
+        <div class="task-card">
+            <div>
+                <strong>Responder Pesquisa</strong><br>
+                <small>Ganhe $ 0.25</small>
+            </div>
+            <button onclick="completeTask(0.25, 'Abrindo formulário...')">Realizar</button>
+        </div>
+
+        <div class="task-card">
+            <div>
+                <strong>Instalar App Parceiro</strong><br>
+                <small>Ganhe $ 1.00</small>
+            </div>
+            <button onclick="completeTask(1.00, 'Redirecionando para Store...')">Baixar</button>
+        </div>
+    </div>
+
+    <script>
+        let currentBalance = 0.00;
+
+        function completeTask(amount, message) {
+            alert(message);
+            
+            // Simulação de tempo de carregamento da tarefa
+            setTimeout(() => {
+                currentBalance += amount;
+                document.getElementById('balance').innerText = `$ ${currentBalance.toFixed(2)}`;
+                alert("Sucesso! Você recebeu o valor.");
+            }, 2000);
+        }
+
+        function withdraw() {
+            if(currentBalance < 10) {
+                alert("Saldo insuficiente. O mínimo para saque é $ 10.00");
+            } else {
+                alert("Pedido de saque enviado para processamento!");
+            }
+        }
+    </script>
+
+</body>
+</html>
